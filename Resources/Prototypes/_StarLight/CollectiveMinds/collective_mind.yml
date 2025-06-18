@@ -1,0 +1,7 @@
+- type: collectiveMind
+  id: Empathy
+  name: collective-mind-empathy
+  keycode: 'e'
+  color: "#8a0060"
+  requiredComponents:
+  - Shadekin
