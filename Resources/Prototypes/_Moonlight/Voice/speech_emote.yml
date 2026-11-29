@@ -1,0 +1,9 @@
+- type: emote
+  id: GoatBee
+  name: chat-emote-name-goatbee
+  category: Vocal
+  available: false
+  chatMessages: ["chat-emote-msg-goatbee"]
+  chatTriggers:
+  - bee
+  - bees

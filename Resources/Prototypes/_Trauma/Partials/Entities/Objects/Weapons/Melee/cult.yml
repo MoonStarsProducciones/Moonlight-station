@@ -3,6 +3,18 @@
 - type: entity
   id: RitualDagger
   components:
+  - type: MeleeWeapon
+    heavyPartDamageMultiplier: 1
+  - type: EmbeddableProjectile
+    sound: /Audio/Weapons/bladeslice.ogg
+    offset: -0.15,0.0
+  - type: DamageOtherOnHit
+    damage:
+      types:
+        Slash: 12
+  - type: ThrowingAngle
+    angle: 225
+  - type: LandAtCursor
   - type: CultItem
   - type: RuneDrawer
   - type: ActivatableUI
@@ -19,6 +31,9 @@
   - type: MeleeWeapon
     soundHit: &sound
       path: /Audio/Weapons/bladeslice.ogg
+  - type: Item
+    size: Small # it's a knife
+  - !Remove type: Clothing # it has no equipped sprite W wizden
 
 - type: entity
   id: EldritchBlade

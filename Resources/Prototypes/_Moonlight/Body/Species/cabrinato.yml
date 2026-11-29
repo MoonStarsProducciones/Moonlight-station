@@ -1,0 +1,308 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Cabrinato
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Snout:
+      limit: 1
+      required: false
+    # enum.HumanoidVisualLayers.Tail:
+    #   limit: 1
+    #   required: true
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: false
+      default: []
+    enum.HumanoidVisualLayers.HeadSide:
+      limit: 1
+      required: true
+      default: [CabrinatoEars]
+    enum.HumanoidVisualLayers.Chest:
+      limit: 2
+      required: true
+    enum.HumanoidVisualLayers.LArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.UndergarmentTop:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentTopTanktopVulpkanin ]
+    enum.HumanoidVisualLayers.UndergarmentBottom:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentBottomBoxersVulpkanin ]
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceCabrinato
+  categories: [ HideSpawnMenu ]
+  name: Cabrinato appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganCabrinatoTorso
+      Head: OrganCabrinatoHead
+      ArmLeft: OrganCabrinatoArmLeft
+      ArmRight: OrganCabrinatoArmRight
+      HandRight: OrganCabrinatoHandRight
+      HandLeft: OrganCabrinatoHandLeft
+      LegLeft: OrganCabrinatoLegLeft
+      LegRight: OrganCabrinatoLegRight
+      FootLeft: OrganCabrinatoFootLeft
+      FootRight: OrganCabrinatoFootRight
+      Brain: OrganCabrinatoBrain
+      Eyes: OrganCabrinatoEyes
+      Tongue: OrganCabrinatoTongue
+      Appendix: OrganCabrinatoAppendix
+      Ears: OrganCabrinatoEars
+      Lungs: OrganCabrinatoLungs
+      Heart: OrganCabrinatoHeart
+      Stomach: OrganCabrinatoStomach
+      Liver: OrganCabrinatoLiver
+      Kidneys: OrganCabrinatoKidneys
+  - type: HumanoidProfile
+    species: Cabrinato
+  - type: Inventory
+    speciesId: cabrinato
+    displacements: # Moonlight - Temporiamente vamos uasr o displaciment do lizard, porque é mais facil do que fazer do 0
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/Reptilian/displacement.rsi
+            state: shoes
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _White/Mobs/Species/Reptilian/displacement.rsi
+            state: jumpsuit
+
+- type: entity
+  parent:
+  - AppearanceCabrinato
+  - BaseSpeciesMobOrganic
+  id: MobCabrinato
+  name: Urist Cabrinato
+  components:
+  - type: MessyDrinker
+    spillChance: 0.33
+  - type: Speech
+    speechSounds: Alto
+    speechVerb: Felinid
+    allowedEmotes: [ 'GoatBee' ]
+  - type: TypingIndicator
+    proto: felinid
+  - type: Vocal
+    emoteSounds: MaleCabrinato
+  - type: Damageable
+    damageModifierSet: Cabrinato
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/Weapons/pierce.ogg
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 4
+        Piercing: 1
+  - type: TemperatureDamage
+    coldDamageThreshold: 248.15 # -25 degrees centigrade, like 12 degrees below normal "takes cold damage"
+    coldDamage:
+      types:
+        Cold: 0.080 # in line with cold resist
+    heatDamage:
+      types:
+        Heat: 1.80 # in line with heat dmg received up
+  - type: ThermalRegulator
+    normalBodyTemperature: 311.76
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood # Trauma - no piss fetish please
+        Quantity: 300 # Trauma, was 600
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 0.9
+    baseSprintSpeed: 0.9
+  - type: CreamPied
+    sprite:
+      sprite: Effects/creampie.rsi
+      state: creampie_human
+
+- type: entity
+  parent: OrganBaseOrganic
+  id: OrganCabrinato
+  abstract: true
+  suffix: Cabrinato
+  # <Shitmed>
+  components:
+  - type: Injurable
+    damageContainer: Cabrinato
+  # </Shitmed>
+
+- type: entity
+  id: OrganCabrinatoMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Animal ]
+
+- type: entity
+  parent: OrganCabrinato
+  id: OrganCabrinatoInternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi # Trauma - no piss fetish organs
+
+- type: entity
+  id: OrganCabrinatoVisual
+  abstract: true
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _Moonlight/Mobs/Species/Cabrinato/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Cabrinato
+
+- type: entity
+  parent: [ OrganCabrinato, OrganCabrinatoVisual ]
+  id: OrganCabrinatoExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Moonlight/Mobs/Species/Cabrinato/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorsoTailed, OrganCabrinatoExternal ] # Trauma - Tailed torso
+  id: OrganCabrinatoTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHeadNoFacialHair, OrganCabrinatoExternal ] # Trauma
+  id: OrganCabrinatoHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Snout
+    - enum.HumanoidVisualLayers.HeadTop
+    - enum.HumanoidVisualLayers.HeadSide
+    - enum.HumanoidVisualLayers.Hair
+    - enum.HumanoidVisualLayers.FacialHair
+    dependentHidingLayers:
+      enum.HumanoidVisualLayers.Snout:
+      - enum.HumanoidVisualLayers.SnoutCover
+    markingsDisplacement:
+      Hair:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Vulpkanin/displacement.rsi
+            state: hair
+
+# Moonlight - Futuramente adicionar uma rabinho para o cabrinato
+# - type: entity
+#   parent: [ OrganBaseTail, OrganCabrinatoExternal ]
+#   id: OrganCabrinatoTail
+#   components:
+#   - type: Sprite
+#     sprite: _Moonlight/Mobs/Species/Cabrinato/parts.rsi
+#   - type: VisualOrgan
+#     data:
+#       sprite: _Trauma/empty.rsi
+#       state: empty # no sprite since the markings actually control it
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganCabrinatoExternal ]
+  id: OrganCabrinatoArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganCabrinatoExternal ]
+  id: OrganCabrinatoArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganCabrinatoExternal ]
+  id: OrganCabrinatoHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganCabrinatoExternal ]
+  id: OrganCabrinatoHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganCabrinatoExternal ]
+  id: OrganCabrinatoLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganCabrinatoExternal ]
+  id: OrganCabrinatoLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganCabrinatoExternal ]
+  id: OrganCabrinatoFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganCabrinatoExternal ]
+  id: OrganCabrinatoFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganSpriteHumanInternal, OrganCabrinatoInternal ]
+  id: OrganCabrinatoBrain
+
+- type: entity
+  parent: [ OrganCabrinatoVisual, OrganBaseEyes, OrganCabrinatoInternal ]
+  id: OrganCabrinatoEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: Mobs/Customization/eyes.rsi
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganCabrinatoInternal ]
+  id: OrganCabrinatoTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganCabrinatoInternal ]
+  id: OrganCabrinatoAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganCabrinatoInternal ]
+  id: OrganCabrinatoEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganCabrinatoInternal, OrganCabrinatoMetabolizer ]
+  id: OrganCabrinatoLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganCabrinatoInternal, OrganCabrinatoMetabolizer ]
+  id: OrganCabrinatoHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganCabrinatoInternal, OrganCabrinatoMetabolizer ]
+  id: OrganCabrinatoStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganCabrinatoInternal, OrganCabrinatoMetabolizer ]
+  id: OrganCabrinatoLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganCabrinatoInternal, OrganCabrinatoMetabolizer ]
+  id: OrganCabrinatoKidneys

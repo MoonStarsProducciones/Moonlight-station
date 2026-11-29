@@ -115,7 +115,7 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
             if (_net.IsServer) // Predicted spawn looks bad with animations
                 PredictedSpawnAtPosition(ent.Comp.ShatterVFX, Transform(ent).Coordinates);
 
-            PredictedQueueDel(ent);
+            QueueDel(ent);
         }
     }
 
@@ -250,6 +250,8 @@ public abstract partial class SharedCosmicCultSystem : EntitySystem
     public virtual void LevelUp(Entity<CosmicCultComponent> ent)
     {
         ent.Comp.LevelUpAwaitingConfirmation = true;
+        DirtyFields(ent, ent.Comp, null,
+            nameof(CosmicCultComponent.LevelUpAwaitingConfirmation));
     }
 
     [SubscribeLocalEvent]
