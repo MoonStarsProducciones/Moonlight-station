@@ -1,0 +1,71 @@
+{
+    "version": 1,
+    "copyright": "Created By Monster2130950(Discord)",
+    "license": "CC-BY-SA-3.0",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "Long_Hair_With_A_Knot",
+            "directions": 4
+        },
+        {
+            "name": "Effortless_Hair",
+            "directions": 4
+        },
+        {
+            "name": "Messy_Hair_PomPom",
+            "directions": 4
+        },
+        {
+            "name": "Hair_with_Bangs",
+            "directions": 4
+        },
+        {
+            "name": "Hair_with_PomPom",
+            "directions": 4
+        },
+        {
+            "name": "Long_Messy_Hair",
+            "directions": 4
+        },
+        {
+            "name": "Messy-Hair_Medium",
+            "directions": 4
+        },
+        {
+            "name": "Bald",
+            "directions": 4
+        },
+        {
+            "name": "Messy_hair_with_eye",
+            "directions": 4
+        },
+        {
+            "name": "Messy_hair_no_eye",
+            "directions": 4
+        },
+        {
+            "name": "Honey_colored_long_hair",
+            "directions": 4
+        },
+        {
+            "name": "Honey_toned_medium-length_hair",
+            "directions": 4
+        },
+        {
+            "name": "CATFISH2.5",
+            "directions": 4
+        },
+        {
+            "name": "Long_Low-Positioned_Hair",
+            "directions": 4
+          },
+        {
+            "name": "Short_Honey-Colored_Hair",
+            "directions": 4
+        }
+    ]
+}

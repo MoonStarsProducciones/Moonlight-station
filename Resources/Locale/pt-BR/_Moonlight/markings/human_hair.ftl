@@ -1,0 +1,15 @@
+marking-Long_Hair_With_A_Knot = Cabelo Comprido Com Nó
+marking-Effortless_Hair = Cabelo Despojado 
+marking-Messy_Hair_PomPom = Cabelo Bagunçado Com Pompom
+marking-Hair_with_Bangs = Cabelo Com Franja
+marking-Long_Messy_Hair = Cabelo Comprido e Bagunçado
+marking-Messy-Hair_Medium = Cabelo Bagunçado Médio
+marking-Bald = Calvo
+marking-Messy_hair_with_eye = Cabelo Bagunçado Com Olho
+marking-Messy_hair_no_eye = Cabelo Bagunçado Sem Olho
+marking-Honey_colored_long_hair = Cabelo Longo Melado
+marking-Honey_toned_medium-length_hair = Cabelo Médio Melado
+marking-CATFISH2.5 = CATFISH 2.0
+marking-Long_Low-Positioned_Hair = Cabelo Comprido Pequeno
+marking-Short_Honey-Colored_Hair = Cabelo Curto Melado
+marking-Hair_with_PomPom = Cabelo Com PomPom
