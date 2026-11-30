@@ -1,0 +1,91 @@
+- type: marking
+  id: Long_Hair_With_A_Knot
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Long_Hair_With_A_Knot
+- type: marking
+  id: Effortless_Hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Effortless_Hair
+- type: marking
+  id: Messy_Hair_PomPom
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Messy_Hair_PomPom
+- type: marking
+  id: Hair_with_Bangs
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Hair_with_Bangs
+- type: marking
+  id: Long_Messy_Hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Long_Messy_Hair
+- type: marking
+  id: Messy-Hair_Medium
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Messy-Hair_Medium
+- type: marking
+  id: Bald
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Bald
+- type: marking
+  id: Messy_hair_with_eye
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Messy_hair_with_eye
+- type: marking
+  id: Messy_hair_no_eye
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Messy_hair_no_eye
+- type: marking
+  id: Honey_colored_long_hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Honey_colored_long_hair
+- type: marking
+  id: Honey_toned_medium-length_hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Honey_toned_medium-length_hair
+- type: marking
+  id: CATFISH2.5
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: CATFISH2.5
+- type: marking
+  id: Long_Low-Positioned_Hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Long_Low-Positioned_Hair
+- type: marking
+  id: Short_Honey-Colored_Hair
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Short_Honey-Colored_Hair
+- type: marking
+  id: Hair_with_PomPom
+  bodyPart: Hair
+  sprites:
+    - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
+      state: Hair_with_PomPom
+
