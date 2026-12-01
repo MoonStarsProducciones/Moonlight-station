@@ -100,7 +100,7 @@ ion-storm-law-protect = VOCÊ NÃO DEVE NUNCA FERIR {ION-WHO($ion)} E NÃO DEVE 
 
 # implementing other variants is annoying so just have this one
 # COMMUNISM IS KILLING CLOWNS
-ion-storm-law-concept-verb = {ION-CONCEPT($ion)} ESTÁ {$verb} {ION-SUBJECT($ion)}
+ion-storm-law-concept-verb = {ION-CONCEPT($ion)} ESTÁ {ION-VERB($ion)} {ION-SUBJECT($ion)}
 
 # leaving out renaming since its annoying for players to keep track of
 # errors, in case something fails, so it doesn't break in-game flow, but still gives unique identifiers to find which part broke, the result string is mostly fluff
