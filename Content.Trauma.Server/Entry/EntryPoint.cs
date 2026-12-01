@@ -21,6 +21,10 @@ public sealed partial class EntryPoint : GameServer
         Dependencies.InjectDependencies(this);
 
         _factory.RegisterIgnore(IgnoredComponents);
+
+        // <Moonlgiht>
+        _factory.RegisterIgnore(MoonlightIgnoredComponents);
+        // </Moonlgiht>
     }
 
     private static readonly string[] IgnoredComponents =
@@ -33,5 +37,15 @@ public sealed partial class EntryPoint : GameServer
         "AnimatedEmotesBlacklist",
         "PredictedPhysicsEffect",
         "TimedClientDespawn",
+    ];
+
+    private static readonly string[] MoonlightIgnoredComponents =
+    [
+        "Viewcone",
+        "ViewconeMeleeEffect",
+        "ViewconeModifier",
+        "ViewconeOccludable",
+        "ViewconeFootstepsEffect",
+        "ViewconeSilentFootsteps"
     ];
 }

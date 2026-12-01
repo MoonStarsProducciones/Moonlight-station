@@ -7,8 +7,9 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 using Content.Trauma.Common.Weapons;
 using Content.Trauma.Shared.Heretic.Events;
-using Content.Trauma.Shared.Viewcone;
-
+// <Moonlight> Remover o sistema de cone
+//using Content.Trauma.Shared.Viewcone;
+// </Moonlight>
 namespace Content.Trauma.Shared.Hands;
 
 public sealed partial class TraumaHandsRelaySystem : EntitySystem
@@ -24,6 +25,8 @@ public sealed partial class TraumaHandsRelaySystem : EntitySystem
         SubscribeLocalEvent<HandsComponent, RefreshEquipmentHudEvent<ShowHealthBarsComponent>>(_hands.RefRelayEvent);
         SubscribeLocalEvent<HandsComponent, RefreshEquipmentHudEvent<ShowHealthIconsComponent>>(_hands.RefRelayEvent);
         SubscribeLocalEvent<HandsComponent, RefreshEquipmentHudEvent<ThermalVisionComponent>>(_hands.RefRelayEvent);
-        SubscribeLocalEvent<HandsComponent, ModifyViewconeAngleEvent>(_hands.RefRelayEvent);
+        // <Moonlight> Remover o sistema de cone
+        //SubscribeLocalEvent<HandsComponent, ModifyViewconeAngleEvent>(_hands.RefRelayEvent);
+        // </Moonlight>
     }
 }

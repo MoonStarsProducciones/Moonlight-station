@@ -9,7 +9,9 @@ using Content.Shared.Weapons.Melee.Events;
 using Content.Trauma.Common.Movement;
 using Content.Trauma.Common.Speech;
 using Content.Trauma.Common.Weapons;
-using Content.Trauma.Shared.Viewcone;
+// <Moonlight> Remover o sistema de cone
+//using Content.Trauma.Shared.Viewcone;
+// </Moonlight>
 
 namespace Content.Trauma.Shared.Genetics.Mutations;
 
@@ -30,7 +32,9 @@ public sealed class MutationRelaySystem : EntitySystem
         SubscribeLocalEvent<MutatableComponent, GetUserMeleeDamageEvent>(RelayEvent);
         SubscribeLocalEvent<MutatableComponent, AccentGetEvent>(RelayEvent);
         SubscribeLocalEvent<MutatableComponent, SpeechFontOverrideEvent>(RelayEvent);
-        SubscribeLocalEvent<MutatableComponent, ModifyViewconeAngleEvent>(RelayEvent);
+        // <Moonlight> Remover o sistema de cone
+        // SubscribeLocalEvent<MutatableComponent, ModifyViewconeAngleEvent>(RelayEvent);
+        // </Moonlight>
     }
 
     public void RelayEvent<T>(Entity<MutatableComponent> ent, ref T args) where T: notnull
