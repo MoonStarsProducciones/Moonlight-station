@@ -19,6 +19,8 @@ using Content.Shared.Damage;
 using Content.Server.Chat.Managers;
 using Robust.Shared.Player;
 using Content.Shared.Chat;
+using Content.Shared.Damage.Systems;
+using Content.Shared.Overlays;
 using Robust.Shared.Timing;
 
 
@@ -61,7 +63,7 @@ public sealed class ShadekinSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<ShadekinComponent, ComponentStartup>(OnInit);
-        SubscribeLocalEvent<ShadekinComponent, EyeColorInitEvent>(OnEyeColorChange);
+        //SubscribeLocalEvent<ShadekinComponent, EyeColorInitEvent>(OnEyeColorChange);
         SubscribeLocalEvent<ShadekinComponent, ShadekinAlertEvent>(OnShadekinAlert);
         SubscribeLocalEvent<ShadekinComponent, RefreshMovementSpeedModifiersEvent>(OnRefreshMovementSpeedModifiers);
     }
@@ -71,14 +73,14 @@ public sealed class ShadekinSystem : EntitySystem
         UpdateAlert(uid, component);
     }
 
-    private void OnEyeColorChange(EntityUid uid, ShadekinComponent component, EyeColorInitEvent args)
-    {
-        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
-            return;
-
-        humanoid.EyeGlowing = false;
-        Dirty(uid, humanoid);
-    }
+//    private void OnEyeColorChange(EntityUid uid, ShadekinComponent component, EyeColorInitEvent args)
+//    {
+//        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid))
+//            return;
+//
+//        humanoid.EyeGlowing = false;
+//        Dirty(uid, humanoid);
+//    }
 
     public void UpdateAlert(EntityUid uid, ShadekinComponent component)
     {
@@ -94,7 +96,7 @@ public sealed class ShadekinSystem : EntitySystem
         {
             var msg = Loc.GetString("shadekin-alert-" + ent.Comp.LightExposure);
             _chatManager.ChatMessageToOne(ChatChannel.Notifications, msg, msg, EntityUid.Invalid, false, actor.PlayerSession.Channel);
-        }        
+        }
         args.Handled = true;
     }
 
@@ -152,10 +154,10 @@ public sealed class ShadekinSystem : EntitySystem
             var attenuation = 1 - (denom * denom);
             var calculatedLight = 0f;
 
-            if (light.Comp.MaskPath is not null)
+            if (light.Comp.LightMask is not null)
             {
                 var angleToTarget = GetAngle(light, light.Comp, uid);
-                foreach (var cone in lightMasks[light.Comp.MaskPath])
+                foreach (var cone in lightMasks[light.Comp.LightMask])
                 {
                     var coneLight = 0f;
                     var angleAttenuation = (float)Math.Min((float)Math.Max(cone.OuterWidth - angleToTarget, 0f), cone.InnerWidth) / cone.OuterWidth;
@@ -187,23 +189,22 @@ public sealed class ShadekinSystem : EntitySystem
 
         if (state >= 2)
         {
-            passive.DamageCap = 1;
+            //passive.DamageCap = 1;
         }
         else if (state == 1)
         {
-            passive.DamageCap = 20;
-            passive.AllowedStates.Clear();
-            passive.AllowedStates.Add(MobState.Alive);
-            passive.Interval = 1f;
+            //passive.DamageCap = 20;
+            passive.AllowedStates?.Clear();
+            passive.AllowedStates?.Add(MobState.Alive);
+            passive.Interval = TimeSpan.FromSeconds(1f);
         }
         else
         {
-            passive.DamageCap = 0;
-            passive.AllowedStates.Clear();
-            passive.AllowedStates.Add(MobState.Alive);
-            passive.AllowedStates.Add(MobState.Critical);
-            passive.AllowedStates.Add(MobState.Dead);
-            passive.Interval = 0.5f;
+            passive.AllowedStates?.Clear();
+            passive.AllowedStates?.Add(MobState.Alive);
+            passive.AllowedStates?.Add(MobState.Critical);
+            passive.AllowedStates?.Add(MobState.Dead);
+            passive.Interval = TimeSpan.FromSeconds(0.5f);
         }
     }
 
