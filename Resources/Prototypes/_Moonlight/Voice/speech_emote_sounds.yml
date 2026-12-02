@@ -44,7 +44,7 @@
     Scream:
       collection: CabrinatoScreams
     Laugh:
-      collection: CabrinatoLaugh
+      collection: CabrinatoLaughs
     Sneeze:
       collection: FemaleSneezes
     Cough:

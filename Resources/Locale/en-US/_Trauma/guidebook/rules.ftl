@@ -21,6 +21,7 @@ guide-entry-rules-r2 = R2
 guide-entry-rules-r3 = R3
 guide-entry-rules-r4 = R4
 guide-entry-rules-r5 = R5
+guide-entry-rules-r6 = R6
 
 guide-entry-rules-role-specific = Role-Specific Rules
 guide-entry-rules-s1 = S1

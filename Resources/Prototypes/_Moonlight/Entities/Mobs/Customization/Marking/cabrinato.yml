@@ -4,7 +4,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears
 
 - type: marking
@@ -12,7 +12,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears_floppy
 
 - type: marking
@@ -20,7 +20,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears_long
 
 - type: marking
@@ -28,7 +28,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears_open
 
 - type: marking
@@ -36,7 +36,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears_round
 
 - type: marking
@@ -44,7 +44,7 @@
   bodyPart: HeadSide
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/ears.rsi
     state: ears_stretched
 
 # Cabrinato Horns
@@ -53,7 +53,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns
 
 - type: marking
@@ -61,7 +61,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_charming
 
 - type: marking
@@ -69,7 +69,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_diabolical
 
 - type: marking
@@ -77,7 +77,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_l
 
 - type: marking
@@ -85,7 +85,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_mini
 
 - type: marking
@@ -93,7 +93,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_spiral
 
 - type: marking
@@ -101,7 +101,7 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_small_pointed
 
 - type: marking
@@ -109,5 +109,5 @@
   bodyPart: HeadTop
   groupWhitelist: [Cabrinato]
   sprites:
-  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi/
+  - sprite: _Moonlight/Mobs/Customization/Cabrinato/horns.rsi
     state: horns_pointed

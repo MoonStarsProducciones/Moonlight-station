@@ -65,7 +65,7 @@
     - sprite: _Moonlight/Mobs/Customization/human_hair.rsi
       state: Honey_toned_medium-length_hair
 - type: marking
-  id: CATFISH2.5
+  id: CATFISH_2_5
   bodyPart: Hair
   sprites:
     - sprite: _Moonlight/Mobs/Customization/human_hair.rsi

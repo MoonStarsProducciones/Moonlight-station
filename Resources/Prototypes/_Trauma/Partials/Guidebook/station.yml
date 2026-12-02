@@ -15,7 +15,7 @@
   priority: 1
   text: "/ServerInfo/_Trauma/Guidebook/ServerRules/SpaceLaw/SpaceLaw.xml"
   children:
-  - SpaceLawRightsCharter
+   - SpaceLawRightsCharter
 
 - type: guideEntry
   id: SpaceLawCrimeList
