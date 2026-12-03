@@ -1,22 +1,45 @@
 using Content.Shared.Alert;
+using Content.Shared.EntityEffects;
+using Content.Shared.FixedPoint;
+using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Starlight;
 
-[RegisterComponent, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentState(raiseAfterAutoHandleState: true, fieldDeltas: true)]
 public sealed partial class ShadekinComponent : Component
 {
     [DataField]
     public ProtoId<AlertPrototype> ShadekinAlert = "Shadekin";
 
-    [ViewVariables(VVAccess.ReadOnly), AutoPausedField]
-    public TimeSpan NextUpdate = TimeSpan.Zero;
+    [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
+    public ShadekinState CurrentState = ShadekinState.Dark;
+
+    [ViewVariables(VVAccess.ReadOnly), DataField(required: true)]
+    public SortedDictionary<FixedPoint2, ShadekinState> Thresholds = [];
 
     [DataField]
-    public TimeSpan UpdateCooldown = TimeSpan.FromSeconds(1f);
+    public SortedDictionary<ShadekinState, ShadekinStateEffects> StateEffects;
 
-    [ViewVariables(VVAccess.ReadOnly)]
-    public float LightExposure = 0;
+}
+
+[Serializable, NetSerializable]
+public record struct ShadekinStateEffects
+{
+    public EntityEffect[]? OnEnter;
+    public EntityEffect[]? OnExit;
+}
+
+[Serializable, NetSerializable]
+public enum ShadekinState : byte
+{
+    Dark = 0,
+    Low = 1,
+    Normal = 2,
+    High = 3,
+    Dangerous = 4
 }
 
 public sealed partial class ShadekinAlertEvent : BaseAlertEvent;
