@@ -61,11 +61,11 @@
     enum.HumanoidVisualLayers.UndergarmentTop:
       limit: 1
       required: false
-      nudityDefault: [ UndergarmentTopTanktopVulpkanin ]
+      nudityDefault: [ UndergarmentTopTanktop ]
     enum.HumanoidVisualLayers.UndergarmentBottom:
       limit: 1
       required: false
-      nudityDefault: [ UndergarmentBottomBoxersVulpkanin ]
+      nudityDefault: [ UndergarmentBottomBoxers ]
 
 - type: entity
   parent: BaseSpeciesAppearance
@@ -101,11 +101,15 @@
 - type: entity
   parent:
   - AppearanceShadekin
-  - BaseSpeciesMobOrganic
+  - BaseSpeciesMobOrganicNoRespirator
   id: MobShadekin
   name: Urist McShadow
   components:
-  - type: Speech
+  - type: LanguageSpeaker
+    speaks:
+    - TauCetiBasic
+    understands:
+    - TauCetiBasic
     speechSounds: Shadekin
     speechVerb: Shadekin
     allowedEmotes: [ "Mar", "Wurble", "Hisses", "Growl", "Purr" ]
@@ -127,35 +131,95 @@
     allowedStates:
     - Alive
     damage:
-      groups:
-        Brute: -0.07
-        Burn: -0.07
-  # <Trauma>
-  - type: Mutatable
-    dormant:
-    - MutationMonkified # return to monke
+      types:
+        Blunt: -0.05
+        Piercing: -0.05
+        Slash: -0.05
+        Heat: -0.07
+      splitBehavior: None
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
       - ReagentId: Blood
         Quantity: 300
-  # </Trauma>
   - type: Butcherable
     spawned:
     - id: MaterialBones1 # Trauma - Bones on butchering Shadekin
       amount: 3
   - type: LightDetection
-    onLightLevel: 0.25
+    onLightLevel: 0.5
   - type: Shadekin
     thresholds:
-      0.25: Dark
-      0.8: Low
+      2: Low
       5: Normal
       10: High
       15: Dangerous
+    stateEffects:
+      Dark:
+        onEnter:
+          - !type:SetEnableNightVision
+            enabled: true
+          - !type:AddComponents
+            replaceExisting: true
+            components:
+            - type: PassiveDamage
+              intervalHaltOnDamageTaken: 5s
+              allowedStates:
+              - Alive
+              - Critical
+              - Dead
+              damage:
+                types:
+                  Blunt: -0.05
+                  Piercing: -0.05
+                  Slash: -0.05
+                  Heat: -0.07
+              interval: 0.5s
+              splitBehavior: None
+        onExit:
+          - !type:SetEnableNightVision
+            enabled: false
+      Low:
+        onEnter:
+        - !type:AddComponents
+          replaceExisting: true
+          components:
+          - type: PassiveDamage
+            intervalHaltOnDamageTaken: 5s
+            allowedStates:
+            - Alive
+            damage:
+              types:
+                Blunt: -0.05
+                Piercing: -0.05
+                Slash: -0.05
+                Heat: -0.07
+            interval: 1s
+            splitBehavior: None
+          onExit:
+          - !type:RemoveComponents
+            components:
+            - type: PassiveDamage
+      Dangerous:
+          onEnter:
+          - !type:AddComponents
+              replaceExisting: true
+              components:
+              - type: PassiveDamage
+                allowedStates:
+                - Alive
+                - Critical
+                - Dead
+                damage:
+                  types:
+                    Heat: 1
+                interval: 1s
+                splitBehavior: None
+          onExit:
+          - !type:RemoveComponents
+            components:
+            - type: PassiveDamage
   - type: NightVision
-    netsync: false
-    enabled: false
     prioritized: false
     relayOverlay: false
     lightingColor: '#FFFFFF33'
@@ -165,6 +229,9 @@
   id: OrganShadekin
   abstract: true
   suffix: Shadekin
+  components:
+  - type: Injurable
+    damageContainer: Vulpkanin
 
 - type: entity
   id: OrganShadekinMetabolizer
@@ -299,7 +366,7 @@
   id: OrganShadekininTail
   components:
   - type: Sprite
-    sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+    sprite: _Trauma/Mobs/Species/Vulpkanin/parts.rsi
   - type: VisualOrgan
     data:
       sprite: _Trauma/empty.rsi

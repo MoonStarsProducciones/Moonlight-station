@@ -1,11 +1,12 @@
-using Content.Shared.Alert;
 using Content.Goobstation.Shared.LightDetection.Components;
+using Content.Shared.Alert;
 using Content.Goobstation.Shared.LightDetection.Systems;
 using Content.Shared._Starlight;
 using Content.Server.Chat.Managers;
 using Robust.Shared.Player;
 using Content.Shared.Chat;
 using Content.Shared.EntityEffects;
+using Content.Shared.Movement.Systems;
 
 
 namespace Content.Server._Starlight;
@@ -39,10 +40,13 @@ public sealed partial class ShadekinSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnLightLevelUpdate(Entity<ShadekinComponent> entity, ref LightLevelUpdated args)
     {
-        if (CheckThreshold(entity.Owner, entity.Comp, ref args))
+        if(!TryComp(entity,  out LightDetectionComponent? light))
+            return;
+
+        if (CheckThreshold(entity.Owner, entity.Comp, light, ref args))
         {
-            //if(entity.Comp.StateEffects[entity.Comp.CurrentState].OnEnter is { }  effects)
-            //    _effects.TryApplyEffects(entity, effects);
+            if(entity.Comp.StateEffects.TryGetValue(entity.Comp.CurrentState, out var stateEffect) && stateEffect.OnEnter is { }  effects)
+                _effects.TryApplyEffects(entity, effects);
         }
     }
 
@@ -53,15 +57,20 @@ public sealed partial class ShadekinSystem : EntitySystem
         _alerts.ShowAlert(uid, component.ShadekinAlert, (short)component.CurrentState);
     }
 
-    private bool CheckThreshold(EntityUid uid,ShadekinComponent shadekin, ref LightLevelUpdated ev)
+    private bool CheckThreshold(EntityUid uid,ShadekinComponent shadekin, LightDetectionComponent light,ref LightLevelUpdated ev)
     {
         var newState = shadekin.CurrentState;
 
-        foreach (var ( lightLevel,  state) in shadekin.Thresholds)
+        if(!light.OnLight)
+            newState = ShadekinState.Dark;
+        else
         {
-            if (lightLevel.Float() <= ev.NewLightLevel)
+            foreach (var ( lightLevel,  state) in shadekin.Thresholds)
             {
-                newState = state;
+                if (lightLevel.Float() <= ev.NewLightLevel)
+                {
+                    newState = state;
+                }
             }
         }
 
@@ -69,8 +78,8 @@ public sealed partial class ShadekinSystem : EntitySystem
         if (newState == shadekin.CurrentState)
             return false;
 
-        //if(shadekin.StateEffects[shadekin.CurrentState].OnExit is { }  effects)
-        //    _effects.TryApplyEffects(uid, effects);
+        if(shadekin.StateEffects.TryGetValue(shadekin.CurrentState, out var stateEffect) && stateEffect.OnExit is { }  effects)
+            _effects.TryApplyEffects(uid, effects);
 
         shadekin.CurrentState = newState;
         DirtyField(uid, shadekin, nameof(ShadekinComponent.CurrentState));

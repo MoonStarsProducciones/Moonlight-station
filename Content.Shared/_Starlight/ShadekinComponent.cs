@@ -15,20 +15,22 @@ public sealed partial class ShadekinComponent : Component
     public ProtoId<AlertPrototype> ShadekinAlert = "Shadekin";
 
     [ViewVariables(VVAccess.ReadOnly), AutoNetworkedField]
-    public ShadekinState CurrentState = ShadekinState.Dark;
+    public ShadekinState CurrentState;
 
     [ViewVariables(VVAccess.ReadOnly), DataField(required: true)]
     public SortedDictionary<FixedPoint2, ShadekinState> Thresholds = [];
 
-    [DataField]
+    [ViewVariables(VVAccess.ReadOnly), DataField]
     public SortedDictionary<ShadekinState, ShadekinStateEffects> StateEffects;
 
 }
 
-[Serializable, NetSerializable]
-public record struct ShadekinStateEffects
+[DataDefinition]
+public partial record struct ShadekinStateEffects()
 {
+    [DataField(required: false), ViewVariables(VVAccess.ReadOnly),]
     public EntityEffect[]? OnEnter;
+    [DataField(required: false), ViewVariables(VVAccess.ReadOnly),]
     public EntityEffect[]? OnExit;
 }
 
