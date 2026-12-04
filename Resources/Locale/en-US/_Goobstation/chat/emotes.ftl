@@ -1,10 +1,5 @@
-# Names
-chat-emote-name-mars = Mars
-
 # Message
 chat-emote-msg-bagawk = bagawks!
-chat-emote-msg-mars = mars.
-
 
 # Misc
 emote-fart-not-loaded = You don't have a super fart loaded!

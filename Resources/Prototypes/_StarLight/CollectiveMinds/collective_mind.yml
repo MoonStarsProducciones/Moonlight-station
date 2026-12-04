@@ -1,7 +1,7 @@
-# - type: collectiveMind
-#   id: Empathy
-#   name: collective-mind-empathy
-#   keycode: 'm'
-#   color: "#ff00f2"
-#   requiredComponents:
-#   - Shadekin
+ - type: collectiveMind
+   id: Empathy
+   name: collective-mind-empathy
+   keycode: 's'
+   color: "#ff00f2"
+   requiredComponents:
+   - Shadekin

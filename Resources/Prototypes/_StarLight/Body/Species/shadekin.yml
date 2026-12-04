@@ -15,6 +15,13 @@
   youngAge: 30
   oldAge: 250
   customName: true
+  defaultSoundsBySex:
+  - MaleShadekin
+  - FemaleShadekin
+  - MaleShadekin
+  voices:
+  - MaleShadekin
+  - FemaleShadekin
 
 - type: markingsGroup
   parent: Undergarments
@@ -110,13 +117,16 @@
     - TauCetiBasic
     understands:
     - TauCetiBasic
-    speechSounds: Shadekin
-    speechVerb: Shadekin
-    allowedEmotes: [ "Mar", "Wurble", "Hisses", "Growl", "Purr" ]
-  - type: TypingIndicator
-    proto: alien
+  - type: CollectiveMind
+    defaultChannel: Empathy
+    channels:
+    - Empathy
   - type: Vocal
     emoteSounds: MaleShadekin
+  - type: Speech
+    allowedEmotes: [ "Mar", "Wurble", "Hiss", "Growl", "Purr" ]
+  - type: TypingIndicator
+    proto: alien
   - type: MeleeWeapon
     soundHit:
       collection: AlienClaw
@@ -127,16 +137,6 @@
         Slash: 5
   #- type: FlashModifier
   #  modifier: 2
-  - type: PassiveDamage
-    allowedStates:
-    - Alive
-    damage:
-      types:
-        Blunt: -0.05
-        Piercing: -0.05
-        Slash: -0.05
-        Heat: -0.07
-      splitBehavior: None
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:
@@ -144,10 +144,14 @@
         Quantity: 300
   - type: Butcherable
     spawned:
-    - id: MaterialBones1 # Trauma - Bones on butchering Shadekin
+    - id: MaterialBones1
       amount: 3
   - type: LightDetection
     onLightLevel: 0.5
+  - type: NightVision
+    prioritized: false
+    relayOverlay: false
+    lightingColor: '#FFFFFF33'
   - type: Shadekin
     thresholds:
       2: Low
@@ -169,7 +173,7 @@
               - Critical
               - Dead
               damage:
-                types:
+                types: &damage
                   Blunt: -0.05
                   Piercing: -0.05
                   Slash: -0.05
@@ -189,11 +193,7 @@
             allowedStates:
             - Alive
             damage:
-              types:
-                Blunt: -0.05
-                Piercing: -0.05
-                Slash: -0.05
-                Heat: -0.07
+              types: *damage
             interval: 1s
             splitBehavior: None
           onExit:
@@ -219,10 +219,6 @@
           - !type:RemoveComponents
             components:
             - type: PassiveDamage
-  - type: NightVision
-    prioritized: false
-    relayOverlay: false
-    lightingColor: '#FFFFFF33'
 
 - type: entity
   parent: OrganBaseOrganic
@@ -370,4 +366,4 @@
   - type: VisualOrgan
     data:
       sprite: _Trauma/empty.rsi
-      state: empty # no sprite since the markings actually control it
+      state: empty
