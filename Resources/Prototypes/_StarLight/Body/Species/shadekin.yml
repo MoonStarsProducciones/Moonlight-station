@@ -115,8 +115,10 @@
   - type: LanguageSpeaker
     speaks:
     - TauCetiBasic
+    - Marish
     understands:
     - TauCetiBasic
+    - Marish
   - type: CollectiveMind
     defaultChannel: Empathy
     channels:
