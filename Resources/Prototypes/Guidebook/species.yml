@@ -12,10 +12,11 @@
   - SlimePerson
   - Vox
   # <Trauma>
-  #- Vulpkanin
+  - Vulpkanin
   - IPC
   - Plasmaman
   - Decapoid
+  - Shadekin
   # </Trauma>
 
 - type: guideEntry
@@ -59,7 +60,12 @@
   text: "/ServerInfo/Guidebook/Mobs/Vox.xml"
 
 # Trauma
-#- type: guideEntry
-#  id: Vulpkanin
-#  name: species-name-vulpkanin
-#  text: "/ServerInfo/Guidebook/Mobs/Vulpkanin.xml"
+- type: guideEntry
+  id: Vulpkanin
+  name: species-name-vulpkanin
+  text: "/ServerInfo/Guidebook/Mobs/Vulpkanin.xml"
+
+- type: guideEntry
+  id: Shadekin
+  name: species-name-shadekin
+  text: "/ServerInfo/Guidebook/Mobs/Shadekin.xml"

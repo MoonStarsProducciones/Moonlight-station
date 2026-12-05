@@ -10,3 +10,5 @@ collective-mind-chat-wrap-message-admin = [bold]\[ADMIN|{$channel} {$number}\]: 
 
 # Goobstation
 collective-mind-chat-wrap-message-named = [bold]\[{$channel}\] {$source}[/bold]: {$message}
+
+collective-mind-empathy = Marish

@@ -1,0 +1,6 @@
+- type: entity
+  parent: BaseLanguageKnowledge
+  id: LanguageMarish
+  components:
+  - type: LanguageKnowledge
+    languageId: Marish

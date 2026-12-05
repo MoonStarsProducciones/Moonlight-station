@@ -1,0 +1,370 @@
+- type: markingsGroup
+  parent: Undergarments
+  id: Shadekin
+  limits:
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Head:
+      limit: 3
+      required: false
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: true
+      default: [EarsShadekin]
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+      default: [ TailShadekin ]
+    enum.HumanoidVisualLayers.LArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 2
+      required: false
+    enum.HumanoidVisualLayers.UndergarmentTop:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentTopTanktop ]
+    enum.HumanoidVisualLayers.UndergarmentBottom:
+      limit: 1
+      required: false
+      nudityDefault: [ UndergarmentBottomBoxers ]
+
+- type: entity
+  parent: BaseSpeciesAppearance
+  id: AppearanceShadekin
+  categories: [ HideSpawnMenu ]
+  name: Shadekin appearance
+  components:
+  - type: InitialBody
+    organs:
+      Torso: OrganShadekinTorso
+      Head: OrganShadekinHead
+      ArmLeft: OrganShadekinArmLeft
+      ArmRight: OrganShadekinArmRight
+      HandRight: OrganShadekinHandRight
+      HandLeft: OrganShadekinHandLeft
+      LegLeft: OrganShadekinLegLeft
+      LegRight: OrganShadekinLegRight
+      FootLeft: OrganShadekinFootLeft
+      FootRight: OrganShadekinFootRight
+      Brain: OrganShadekinBrain
+      Eyes: OrganShadekinEyes
+      Tongue: OrganShadekinTongue
+      Appendix: OrganShadekinAppendix
+      Lungs: OrganShadekinLungs
+      Heart: OrganShadekinHeart
+      Stomach: OrganShadekinStomach
+      Liver: OrganShadekinLiver
+      Kidneys: OrganShadekinKidneys
+      Tail: OrganShadekininTail
+      ShadekinCore: OrganShadekinCore
+    relationships:
+      Torso: [ Head, ArmLeft, ArmRight, LegLeft, LegRight, Appendix, Lungs, Heart, Stomach, Liver, Kidneys,  ShadekinCore]
+      Head: [ Brain, Eyes, Tongue ]
+  - type: HumanoidProfile
+    species: Shadekin
+
+- type: entity
+  parent:
+  - AppearanceShadekin
+  - BaseSpeciesMobOrganic # Moonlight - Mudei para os Shadekin precisarem respirar
+  id: MobShadekin
+  name: Urist McShadow
+  components:
+  - type: LanguageSpeaker
+    speaks:
+    - TauCetiBasic
+    - Marish
+    understands:
+    - TauCetiBasic
+    - Marish
+  - type: CollectiveMind
+    defaultChannel: Empathy
+    channels:
+    - Empathy
+  - type: Vocal
+    emoteSounds: MaleShadekin
+  - type: Speech
+    allowedEmotes: [ "Mar", "Wurble", "Hiss", "Growl", "Purr" ]
+  - type: TypingIndicator
+    proto: alien
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    angle: 30
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Slash: 5
+  #- type: FlashModifier
+  #  modifier: 2
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: Blood
+        Quantity: 300
+  - type: Damageable
+    damageModifierSet: Shadekin
+  - type: Butcherable
+    spawned:
+    - id: MaterialBones1
+      amount: 3
+  - type: LightDetection
+    onLightLevel: 0.5
+  - type: NightVision
+    prioritized: false
+    relayOverlay: false
+    lightingColor: '#FFFFFF33'
+  - type: LightSpeedModifier
+    sprintModifier: 0.6
+    requiredLightLevel: 10 # Toma slowdown Quando chega no high and dangerous
+    invert: true
+  - type: Shadekin
+    thresholds:
+      0.25: Dark
+      2: Low
+      5: Normal
+      10: High
+      15: Dangerous
+    stateEffects:
+      Dark:
+        onEnter:
+          - !type:SetEnableNightVision
+            enabled: true
+          - !type:AddComponents
+            replaceExisting: true
+            components:
+            - type: PassiveDamage
+              allowedStates:
+              - Alive
+              - SoftCrit
+              - Critical
+              - Dead
+              damage:
+                types: &damage
+                  Blunt: -0.05
+                  Piercing: -0.05
+                  Slash: -0.05
+                  Heat: -0.07
+              interval: 0.5s
+              splitBehavior: SplitEnsureAllDamagedAndOrganic
+        onExit:
+          - !type:SetEnableNightVision
+            enabled: false
+      Low:
+        onEnter:
+        - !type:AddComponents
+          replaceExisting: true
+          components:
+          - type: PassiveDamage
+            allowedStates:
+            - Alive
+            damage:
+              types: *damage
+            interval: 1s
+            splitBehavior: SplitEnsureAllDamagedAndOrganic
+          onExit:
+          - !type:RemoveComponents
+            components:
+            - type: PassiveDamage
+      Dangerous:
+          onEnter:
+          - !type:AddComponents
+              replaceExisting: true
+              components:
+              - type: PassiveDamage
+                allowedStates:
+                - Alive
+                - SoftCrit
+                - Critical
+                - Dead
+                damage:
+                  types:
+                    Heat: 1
+                interval: 1s
+                targetPart: null
+                splitBehavior: SplitEnsureAll
+          onExit:
+          - !type:RemoveComponents
+            components:
+            - type: PassiveDamage
+
+- type: entity
+  parent: OrganBaseOrganic
+  id: OrganShadekin
+  abstract: true
+  suffix: Shadekin
+  components:
+  - type: Injurable
+    damageContainer: Biological
+
+- type: entity
+  id: OrganShadekinMetabolizer
+  abstract: true
+  components:
+  - type: Metabolizer
+    metabolizerTypes: [ Human ]
+
+- type: entity
+  parent: OrganShadekin
+  id: OrganShadekinInternal
+  abstract: true
+  components:
+  # <Shitmed>
+  - type: InternalChildOrgan
+  - type: HumanOrgan
+  # </Shitmed>
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi
+
+- type: entity
+  parent: OrganShadekin
+  id: OrganShadekinExternal
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+  - type: VisualOrganMarkings
+    markingData:
+      group: Shadekin
+
+- type: entity
+  parent: [ OrganBaseTorsoSexed, OrganBaseTorso, OrganShadekinExternal ]
+  id: OrganShadekinTorso
+
+- type: entity
+  parent: [ OrganBaseHeadSexed, OrganBaseHeadNoFacialHair, OrganShadekinExternal ]
+  id: OrganShadekinHead
+  components:
+  - type: VisualOrganMarkings
+    hideableLayers:
+    - enum.HumanoidVisualLayers.Hair
+
+- type: entity
+  parent: [ OrganBaseArmLeft, OrganShadekinExternal ]
+  id: OrganShadekinArmLeft
+
+- type: entity
+  parent: [ OrganBaseArmRight, OrganShadekinExternal ]
+  id: OrganShadekinArmRight
+
+- type: entity
+  parent: [ OrganBaseHandLeft, OrganShadekinExternal ]
+  id: OrganShadekinHandLeft
+
+- type: entity
+  parent: [ OrganBaseHandRight, OrganShadekinExternal ]
+  id: OrganShadekinHandRight
+
+- type: entity
+  parent: [ OrganBaseLegLeft, OrganShadekinExternal ]
+  id: OrganShadekinLegLeft
+
+- type: entity
+  parent: [ OrganBaseLegRight, OrganShadekinExternal ]
+  id: OrganShadekinLegRight
+
+- type: entity
+  parent: [ OrganBaseFootLeft, OrganShadekinExternal ]
+  id: OrganShadekinFootLeft
+
+- type: entity
+  parent: [ OrganBaseFootRight, OrganShadekinExternal ]
+  id: OrganShadekinFootRight
+
+- type: entity
+  parent: [ OrganBaseBrain, OrganShadekinInternal ]
+  id: OrganShadekinBrain
+
+- type: entity
+  parent: [ OrganBaseEyes, OrganShadekinInternal, OrganShadekinExternal ]
+  id: OrganShadekinEyes
+  components:
+  - type: VisualOrgan
+    data:
+      sprite: _Starlight/Mobs/Species/Shadekin/parts.rsi
+
+- type: entity
+  parent: [ OrganBaseTongue, OrganShadekinInternal ]
+  id: OrganShadekinTongue
+
+- type: entity
+  parent: [ OrganBaseAppendix, OrganShadekinInternal ]
+  id: OrganShadekinAppendix
+
+- type: entity
+  parent: [ OrganBaseEars, OrganShadekinInternal ]
+  id: OrganShadekinEars
+
+- type: entity
+  parent: [ OrganBaseLungs, OrganShadekinInternal, OrganShadekinMetabolizer ]
+  id: OrganShadekinLungs
+
+- type: entity
+  parent: [ OrganBaseHeart, OrganShadekinInternal, OrganShadekinMetabolizer ]
+  id: OrganShadekinHeart
+
+- type: entity
+  parent: [ OrganBaseStomach, OrganShadekinInternal, OrganShadekinMetabolizer ]
+  id: OrganShadekinStomach
+
+- type: entity
+  parent: [ OrganBaseLiver, OrganShadekinInternal, OrganShadekinMetabolizer ]
+  id: OrganShadekinLiver
+
+- type: entity
+  parent: [ OrganBaseKidneys, OrganShadekinInternal, OrganShadekinMetabolizer ]
+  id: OrganShadekinKidneys
+  components:
+  - type: StaticPrice
+    price: 6000
+
+- type: entity
+  parent: [ OrganBaseTail, OrganShadekinExternal ]
+  id: OrganShadekininTail
+  components:
+  - type: Sprite
+    sprite: _Trauma/Mobs/Species/Vulpkanin/parts.rsi
+  - type: VisualOrgan
+    data:
+      sprite: _Trauma/empty.rsi
+      state: empty
+
+- type: entity
+  id: OrganShadekinCore
+  parent: OrganShadekinInternal
+  name: shadekin core
+  description: A core of a shadekin, a mysterious and powerful organ that seems to be the source of their energy.
+  components:
+  - type: GibbableOrgan
+  - type: Organ
+    category: ShadekinCore
+  - type: ChildOrgan
+    parents: [ Torso ]
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Shadekin/organs.rsi
+    layers:
+      - state: core
