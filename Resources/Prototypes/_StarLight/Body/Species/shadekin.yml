@@ -154,6 +154,10 @@
     prioritized: false
     relayOverlay: false
     lightingColor: '#FFFFFF33'
+  - type: LightSpeedModifier
+    sprintModifier: 0.6
+    requiredLightLevel: 10 # Toma slowdown Quando chega no high and dangerous
+    invert: true
   - type: Shadekin
     thresholds:
       2: Low

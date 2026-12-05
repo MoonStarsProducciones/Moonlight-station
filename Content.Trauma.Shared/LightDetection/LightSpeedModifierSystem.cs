@@ -20,7 +20,8 @@ public sealed partial class LightSpeedModifierSystem : EntitySystem
 
     private void OnLightLevelUpdated(Entity<LightSpeedModifierComponent> ent, ref LightLevelUpdated args)
     {
-        ent.Comp.OnLight = args.NewLightLevel > ent.Comp.RequiredLightLevel;
+        // Moonlight - Inverte o valor
+        ent.Comp.OnLight = ent.Comp.Invert != (args.NewLightLevel > ent.Comp.RequiredLightLevel);
         Dirty(ent);
 
         _movement.RefreshMovementSpeedModifiers(ent.Owner);
