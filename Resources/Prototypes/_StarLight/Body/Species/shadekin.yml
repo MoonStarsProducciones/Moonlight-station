@@ -191,6 +191,7 @@
                   Slash: -0.05
                   Heat: -0.07
               interval: 0.5s
+              splitBehavior: SplitEnsureAllDamagedAndOrganic
         onExit:
           - !type:SetEnableNightVision
             enabled: false
@@ -205,6 +206,7 @@
             damage:
               types: *damage
             interval: 1s
+            splitBehavior: SplitEnsureAllDamagedAndOrganic
           onExit:
           - !type:RemoveComponents
             components:
@@ -221,8 +223,9 @@
                 - Dead
                 damage:
                   types:
-                    Heat: 1
+                    Heat: 10
                 interval: 1s
+                splitBehavior: SplitEnsureAll
           onExit:
           - !type:RemoveComponents
             components:
