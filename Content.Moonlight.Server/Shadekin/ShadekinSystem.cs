@@ -1,15 +1,14 @@
 using Content.Goobstation.Shared.LightDetection.Components;
 using Content.Shared.Alert;
 using Content.Goobstation.Shared.LightDetection.Systems;
-using Content.Shared._Starlight;
+using Content.Moonlight.Shared.Shadekin;
 using Content.Server.Chat.Managers;
 using Robust.Shared.Player;
 using Content.Shared.Chat;
 using Content.Shared.EntityEffects;
-using Content.Shared.Movement.Systems;
 
 
-namespace Content.Server._Starlight;
+namespace Content.Moonlight.Server.Shadekin;
 
 public sealed partial class ShadekinSystem : EntitySystem
 {
