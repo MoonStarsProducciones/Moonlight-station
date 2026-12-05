@@ -7,7 +7,7 @@
   - type: AlertLevelLocking
     requiredLevel: Blue
     lockedLevel: Red
-    lockTime: 5m # if you change this update the alert levels guidebook too
+    lockTime: 0m # if you change this update the alert levels guidebook too
 
 - type: entity
   abstract: true
