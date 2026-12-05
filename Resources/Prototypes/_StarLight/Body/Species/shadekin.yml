@@ -102,6 +102,14 @@
       Liver: OrganShadekinLiver
       Kidneys: OrganShadekinKidneys
       Tail: OrganShadekininTail
+      ShadekinCore: OrganShadekinCore
+    relationships:
+      Torso: [ Head, ArmLeft, ArmRight, LegLeft, LegRight, Appendix, Lungs, Heart, Stomach, Liver, Kidneys,  ShadekinCore]
+      Head: [ Brain, Eyes, Tongue ]
+      ArmLeft: [ HandLeft ]
+      ArmRight: [ HandRight ]
+      LegLeft: [ FootLeft ]
+      LegRight: [ FootRight ]
   - type: HumanoidProfile
     species: Shadekin
 
@@ -144,6 +152,8 @@
       reagents:
       - ReagentId: Blood
         Quantity: 300
+  - type: Damageable
+    damageModifierSet: Shadekin
   - type: Butcherable
     spawned:
     - id: MaterialBones1
@@ -234,14 +244,14 @@
   suffix: Shadekin
   components:
   - type: Injurable
-    damageContainer: Vulpkanin
+    damageContainer: Biological
 
 - type: entity
   id: OrganShadekinMetabolizer
   abstract: true
   components:
   - type: Metabolizer
-    metabolizerTypes: [ Animal ]
+    metabolizerTypes: [ Shadekin ]
 
 - type: entity
   parent: OrganShadekin
@@ -280,8 +290,6 @@
   - type: VisualOrganMarkings
     hideableLayers:
     - enum.HumanoidVisualLayers.Hair
-    - enum.HumanoidVisualLayers.Snout
-    - enum.HumanoidVisualLayers.FacialHair
 
 - type: entity
   parent: [ OrganBaseArmLeft, OrganShadekinExternal ]
@@ -358,11 +366,9 @@
 - type: entity
   parent: [ OrganBaseKidneys, OrganShadekinInternal, OrganShadekinMetabolizer ]
   id: OrganShadekinKidneys
-  # <Trauma>
   components:
   - type: StaticPrice
-    price: 6000 # what a deal
-  # </Trauma>
+    price: 6000
 
 - type: entity
   parent: [ OrganBaseTail, OrganShadekinExternal ]
@@ -374,3 +380,19 @@
     data:
       sprite: _Trauma/empty.rsi
       state: empty
+
+- type: entity
+  id: OrganShadekinCore
+  parent: OrganShadekinInternal
+  name: shadekin core
+  description: A core of a shadekin, a mysterious and powerful organ that seems to be the source of their energy.
+  components:
+  - type: GibbableOrgan
+  - type: Organ
+    category: ShadekinCore
+  - type: ChildOrgan
+    parents: [ Torso ]
+  - type: Sprite
+    sprite: _Starlight/Mobs/Species/Shadekin/organs.rsi
+    layers:
+      - state: core

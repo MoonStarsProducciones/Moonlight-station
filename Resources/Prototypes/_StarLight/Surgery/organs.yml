@@ -1,0 +1,17 @@
+- type: entity
+  parent: BaseSurgeryRemoveOrganChest
+  id: SurgeryRemoveShadekinCore
+  name: Remove Shadekin Core
+  components:
+  - type: SurgeryOrganCondition
+    organ: ShadekinCore
+
+- type: entity
+  parent: BaseSurgeryInsertOrganChest
+  id: SurgeryInsertShadekinCore
+  name: Insert Shadekin Core
+  components:
+  - type: SurgeryOrganSlotCondition
+    organSlot: ShadekinCore
+  - type: SurgeryOrganCondition
+    organ: ShadekinCore
