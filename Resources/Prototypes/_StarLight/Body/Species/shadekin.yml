@@ -182,6 +182,7 @@
             - type: PassiveDamage
               allowedStates:
               - Alive
+              - SoftCrit
               - Critical
               - Dead
               damage:
@@ -219,12 +220,14 @@
               - type: PassiveDamage
                 allowedStates:
                 - Alive
+                - SoftCrit
                 - Critical
                 - Dead
                 damage:
                   types:
-                    Heat: 10
+                    Heat: 1
                 interval: 1s
+                targetPart: null
                 splitBehavior: SplitEnsureAll
           onExit:
           - !type:RemoveComponents
