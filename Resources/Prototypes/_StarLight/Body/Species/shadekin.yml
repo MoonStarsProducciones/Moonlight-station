@@ -112,7 +112,7 @@
 - type: entity
   parent:
   - AppearanceShadekin
-  - BaseSpeciesMobOrganicNoRespirator
+  - BaseSpeciesMobOrganic # Moonlight - Mudei para os Shadekin precisarem respirar
   id: MobShadekin
   name: Urist McShadow
   components:
@@ -180,7 +180,6 @@
             replaceExisting: true
             components:
             - type: PassiveDamage
-              intervalHaltOnDamageTaken: 5s
               allowedStates:
               - Alive
               - Critical
@@ -192,7 +191,6 @@
                   Slash: -0.05
                   Heat: -0.07
               interval: 0.5s
-              splitBehavior: None
         onExit:
           - !type:SetEnableNightVision
             enabled: false
@@ -202,13 +200,11 @@
           replaceExisting: true
           components:
           - type: PassiveDamage
-            intervalHaltOnDamageTaken: 5s
             allowedStates:
             - Alive
             damage:
               types: *damage
             interval: 1s
-            splitBehavior: None
           onExit:
           - !type:RemoveComponents
             components:
@@ -227,7 +223,6 @@
                   types:
                     Heat: 1
                 interval: 1s
-                splitBehavior: None
           onExit:
           - !type:RemoveComponents
             components:
@@ -247,7 +242,7 @@
   abstract: true
   components:
   - type: Metabolizer
-    metabolizerTypes: [ Shadekin ]
+    metabolizerTypes: [ Human ]
 
 - type: entity
   parent: OrganShadekin
@@ -280,7 +275,7 @@
   id: OrganShadekinTorso
 
 - type: entity
-  parent: [ OrganBaseHeadSexed, OrganBaseHead, OrganShadekinExternal ]
+  parent: [ OrganBaseHeadSexed, OrganBaseHeadNoFacialHair, OrganShadekinExternal ]
   id: OrganShadekinHead
   components:
   - type: VisualOrganMarkings

@@ -1,7 +1,7 @@
 - type: damageModifierSet
   id: Shadekin
   coefficients:
-    Asphyxiation: 0
+    Asphyxiation: 1 # Moonlight - Agora o shadekin precisa respirar
     Cold: 0.75
     Heat: 1.2
     Cellular: 0.25
