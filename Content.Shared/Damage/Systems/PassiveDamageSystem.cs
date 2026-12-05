@@ -75,7 +75,7 @@ public sealed partial class PassiveDamageSystem : EntitySystem
             {
                 if (allowedState == mobState.CurrentState)
                     _damageable.ChangeDamage((uid, damage), comp.Damage, true, false,
-                        targetPart: TargetBodyPart.All, splitDamage: comp.SplitBehavior); // Shitmed
+                        targetPart: comp.TargetPart, splitDamage: comp.SplitBehavior); // Shitmed
             }
         }
     }
