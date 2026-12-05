@@ -160,6 +160,7 @@
     invert: true
   - type: Shadekin
     thresholds:
+      0.25: Dark
       2: Low
       5: Normal
       10: High

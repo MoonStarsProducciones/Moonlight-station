@@ -61,18 +61,15 @@ public sealed partial class ShadekinSystem : EntitySystem
     {
         var newState = shadekin.CurrentState;
 
-        if(!light.OnLight)
-            newState = ShadekinState.Dark;
-        else
+
+        foreach (var ( lightLevel,  state) in shadekin.Thresholds)
         {
-            foreach (var ( lightLevel,  state) in shadekin.Thresholds)
+            if (lightLevel.Float() < ev.NewLightLevel)
             {
-                if (lightLevel.Float() <= ev.NewLightLevel)
-                {
-                    newState = state;
-                }
+                newState = state;
             }
         }
+
 
         UpdateAlert(uid, shadekin);
         if (newState == shadekin.CurrentState)
