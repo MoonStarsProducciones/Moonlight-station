@@ -181,6 +181,13 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             var organs = markingManager.GetOrgans(species);
             skinColor = coloration.Strategy.EnsureVerified(skinColor);
 
+            // Starlight - Start
+            if (!Humanoid.EyeColor.VerifyEyeColor(speciesProto.EyeColoration, eyeColor))
+            {
+                eyeColor = Humanoid.EyeColor.ValidEyeColor(speciesProto.EyeColoration, eyeColor);
+            }
+            // Starlight - End
+
             foreach (var (organ, _) in appearance.Markings)
             {
                 if (!organs.ContainsKey(organ))
@@ -194,13 +201,6 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
                     validatedMarkings.Remove(organ);
                     continue;
                 }
-
-                // Starlight - Start
-                if (!Humanoid.EyeColor.VerifyEyeColor(speciesProto.EyeColoration, eyeColor))
-                {
-                    eyeColor = Humanoid.EyeColor.ValidEyeColor(speciesProto.EyeColoration, eyeColor);
-                }
-                // Starlight - End
 
                 var actualMarkings = appearance.Markings.GetValueOrDefault(organ)?.ShallowClone() ?? new();
 

@@ -7,5 +7,5 @@ public sealed partial class SpeciesPrototype
     /// Method of eyes coloration used by the species.
     /// </summary>
     [DataField]
-    public HumanoidEyeColor EyeColoration { get; private set; }
+    public HumanoidEyeColor? EyeColoration { get; private set; }
 }

@@ -23,7 +23,7 @@ public static class EyeColor
         return Color.FromHsv(hsv);
     }
 
-    public static bool VerifyEyeColor(HumanoidEyeColor type, Color color)
+    public static bool VerifyEyeColor(HumanoidEyeColor? type, Color color)
     {
         return type switch
         {
@@ -32,7 +32,7 @@ public static class EyeColor
         };
     }
 
-    public static Color ValidEyeColor(HumanoidEyeColor type, Color color)
+    public static Color ValidEyeColor(HumanoidEyeColor? type, Color color)
     {
         return type switch
         {
@@ -46,6 +46,3 @@ public enum HumanoidEyeColor : byte
 {
     Shadekin,
 }
-
-[ByRefEvent]
-public record struct EyeColorInitEvent();
