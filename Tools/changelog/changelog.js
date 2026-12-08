@@ -3,14 +3,14 @@
 // The default category, and a map of category cl name to filename in Resources/Changelog
 const ChangelogsDir = "../../Resources/Changelog/"; // must have trailing /
 // IF YOU ARE A FORK, CHANGE THESE!!!!!!!!!!!!
-const MainCategory = "TRAUMA";
-const MainCategoryPath = "TraumaChangelog.yml";
+const MainCategory = "Moonlight";
+const MainCategoryPath = "MoonlightChangelog.yml";
 const CategoryPaths = {
 	[MainCategory]: MainCategoryPath,
 	WIZDEN: "Changelog.yml",
     WIZDENADMIN: "Admin.yml",
     MAPS: "Maps.yml",
-    ADMIN: "TraumaAdmin.yml",
+    ADMIN: "MoonlightAdmin.yml",
     RULES: "Rules.yml",
 };
 
