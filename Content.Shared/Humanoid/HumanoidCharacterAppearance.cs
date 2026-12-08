@@ -180,6 +180,7 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
             var coloration = proto.Index(speciesProto.SkinColoration);
             var organs = markingManager.GetOrgans(species);
             skinColor = coloration.Strategy.EnsureVerified(skinColor);
+            eyeColor = Humanoid.EyeColor.ValidadeEyeColor(speciesProto.EyeColoration, eyeColor);
 
             foreach (var (organ, _) in appearance.Markings)
             {
@@ -194,13 +195,6 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
                     validatedMarkings.Remove(organ);
                     continue;
                 }
-
-                // Starlight - Start
-                if (!Humanoid.EyeColor.VerifyEyeColor(speciesProto.EyeColoration, eyeColor))
-                {
-                    eyeColor = Humanoid.EyeColor.ValidEyeColor(speciesProto.EyeColoration, eyeColor);
-                }
-                // Starlight - End
 
                 var actualMarkings = appearance.Markings.GetValueOrDefault(organ)?.ShallowClone() ?? new();
 

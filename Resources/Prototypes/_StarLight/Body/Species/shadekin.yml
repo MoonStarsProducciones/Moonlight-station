@@ -142,7 +142,7 @@
   - type: Shadekin
     thresholds:
       0.25: Dark
-      2: Low
+      0.8: Low
       5: Normal
       10: High
       15: Dangerous
