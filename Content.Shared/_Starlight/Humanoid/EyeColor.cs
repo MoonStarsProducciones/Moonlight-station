@@ -16,6 +16,9 @@ public static class EyeColor
 
     public static Color MakeShadekinValid(Color color)
     {
+        if (VerifyShadekin(color))
+            return color;
+
         var hsv = Color.ToHsv(color);
 
         hsv.Z = Math.Clamp(hsv.Z, 0, ShadekinBrightness);
@@ -23,16 +26,7 @@ public static class EyeColor
         return Color.FromHsv(hsv);
     }
 
-    public static bool VerifyEyeColor(HumanoidEyeColor? type, Color color)
-    {
-        return type switch
-        {
-            HumanoidEyeColor.Shadekin => VerifyShadekin(color),
-            _ => false,
-        };
-    }
-
-    public static Color ValidEyeColor(HumanoidEyeColor? type, Color color)
+    public static Color ValidadeEyeColor(HumanoidEyeColor type, Color color)
     {
         return type switch
         {
@@ -45,4 +39,5 @@ public static class EyeColor
 public enum HumanoidEyeColor : byte
 {
     Shadekin,
+    Normal
 }
